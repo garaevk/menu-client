@@ -46,13 +46,6 @@
         .btn-report { display: inline-block; margin-top: 10px; padding: 10px 22px; background: #1a73e8; border-radius: 8px; text-decoration: none; font-weight: 600; transition: all 0.3s; }
         .contacts a.btn-report { color: #ffffff; }
         .btn-report:hover { background: #1557b0; text-decoration: none; }
-        .rating-block { margin-top: 20px; padding: 20px; background: #fff8e1; border: 2px solid #ffd54f; border-radius: 8px; text-align: center; }
-        .rating-block p { color: #333; font-weight: 500; margin-bottom: 12px; }
-        .rating-scale { display: flex; justify-content: center; gap: 10px; }
-        .rating-star { font-size: 2.2em; background: none; border: none; color: #d0d0d0; cursor: pointer; transition: all 0.2s; padding: 0 4px; line-height: 1; }
-        .rating-star:hover { color: #ffc107; transform: scale(1.2); }
-        .rating-star.active { color: #ffc107; }
-        .rating-thanks { margin-top: 12px; color: #2e7d32; font-weight: 600; }
     </style>
 </head>
 <body>
@@ -79,17 +72,6 @@
         <div class="card">
             <h2 style="margin-bottom:10px;font-size:18px">Сгенерированные файлы</h2>
             <div class="file-list" id="fileList"></div>
-        </div>
-        <div class="rating-block">
-            <p>Оцените, насколько быстрее стало: 1 — почти так же, 5 — сильно быстрее</p>
-            <div class="rating-scale">
-                <button class="rating-star" data-rating="1" title="1">★</button>
-                <button class="rating-star" data-rating="2" title="2">★</button>
-                <button class="rating-star" data-rating="3" title="3">★</button>
-                <button class="rating-star" data-rating="4" title="4">★</button>
-                <button class="rating-star" data-rating="5" title="5">★</button>
-            </div>
-            <p class="rating-thanks" style="display:none">Спасибо за оценку! 🙏</p>
         </div>
     </div>
 
@@ -320,27 +302,16 @@ function downloadAll() {
         document.body.appendChild(a); a.click(); document.body.removeChild(a);
     }
 }
+</script>
 
-document.querySelectorAll('.rating-star').forEach(function(star) {
-    star.addEventListener('click', function(e) {
-        var rating = parseInt(e.target.dataset.rating);
-        if (!rating) return;
-        document.querySelectorAll('.rating-star').forEach(function(s) {
-            var value = parseInt(s.dataset.rating);
-            if (value <= rating) { s.classList.add('active'); }
-            else { s.classList.remove('active'); }
-        });
-        var thanks = document.querySelector('.rating-thanks');
-        if (thanks) { thanks.style.display = 'block'; }
-        if (typeof gtag !== 'undefined') {
-            gtag('event', 'rating_submit', {
-                'event_category': 'feedback',
-                'event_label': 'speed_rating',
-                'value': rating
-            });
-        }
-    });
-});
+<!-- Невидимый счётчик посещений -->
+<script>
+(function(){
+    var d = new Date();
+    var p = function(n){ return (n < 10 ? '0' : '') + n; };
+    var key = 'menu_' + d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate());
+    try { fetch('https://kvdb.io/LaeLvnio6YrZAeS3uyLQYp/' + key, { method: 'PATCH', body: '+1' }); } catch(e) {}
+})();
 </script>
 </body>
 </html>
