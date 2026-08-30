@@ -3,7 +3,66 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Разбивка типового меню на дни</title>
+    <title>Разбивка типового меню на дни — онлайн-сервис для школ</title>
+    <meta name="description" content="Бесплатный онлайн-сервис разбивки типового меню школьной столовой на дни: загрузите файл .xlsx, укажите даты — получите готовое меню на каждый день с калорийностью и КБЖУ.">
+    <meta name="robots" content="index,follow">
+    <link rel="canonical" href="https://garaevk.github.io/menu-client/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://garaevk.github.io/menu-client/">
+    <meta property="og:title" content="Разбивка типового меню на дни — онлайн-сервис для школ">
+    <meta property="og:description" content="Бесплатная разбивка типового меню школьной столовой на дни. Загрузите .xlsx, укажите даты — получите меню на каждый день. Данные не покидают ваш компьютер.">
+    <meta property="og:locale" content="ru_RU">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Разбивка типового меню на дни",
+        "description": "Разбивка типового меню школьной столовой на отдельные дни с расчётом калорийности и КБЖУ.",
+        "url": "https://garaevk.github.io/menu-client/",
+        "applicationCategory": "BusinessApplication",
+        "inLanguage": "ru",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "RUB" },
+        "featureList": [
+            "Разбивка типового меню на дни",
+            "Расчёт калорийности и КБЖУ",
+            "Загрузка файлов xlsx",
+            "Обработка на устройстве пользователя"
+        ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": "Как разбить типовое меню на дни?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Загрузите файл типового меню (.xlsx), укажите диапазон дат и нажмите «Разбить на дни». Сервис автоматически разделит меню по рабочим дням и сформирует файл на каждый день." }
+            },
+            {
+                "@type": "Question",
+                "name": "Какой файл нужно загрузить?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Файл типового меню в формате Excel (.xlsx или .xls) со столбцами блюд, выхода, цены, калорийности и пищевой ценности." }
+            },
+            {
+                "@type": "Question",
+                "name": "Учитываются ли выходные и праздничные дни?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Да, воскресенья автоматически пропускаются — сервис проставляет дни только по рабочим датам выбранного диапазона." }
+            },
+            {
+                "@type": "Question",
+                "name": "Что содержит файл на каждый день?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Файл содержит перечень блюд по приёмам пищи (завтрак, обед), а также итоговые суммы по выходу, цене, калорийности, белкам, жирам и углеводам." }
+            },
+            {
+                "@type": "Question",
+                "name": "Это бесплатно? Нужна ли регистрация?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Сервис полностью бесплатный и не требует регистрации. Данные обрабатываются локально в вашем браузере." }
+            }
+        ]
+    }
+    </script>
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-51GM7SVNWY"></script>
     <script>
@@ -53,11 +112,20 @@
         .rating-star:hover { color: #ffc107; transform: scale(1.2); }
         .rating-star.active { color: #ffc107; }
         .rating-thanks { margin-top: 12px; color: #2e7d32; font-weight: 600; }
+        .sub { text-align: center; color: #666; max-width: 640px; margin: -10px auto 24px; font-size: 0.98em; line-height: 1.5; }
+        .seo { background: #fff; border-radius: 12px; padding: 26px 30px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .seo h2 { color: #1a73e8; font-size: 1.35em; margin-bottom: 12px; }
+        .seo h3 { color: #333; margin: 18px 0 8px; font-size: 1.1em; }
+        .seo p { color: #555; line-height: 1.6; margin-bottom: 10px; }
+        .seo details { background: #f8f9fa; border: 1px solid #e0e0e0; border-radius: 8px; padding: 12px 16px; margin-bottom: 10px; }
+        .seo details summary { cursor: pointer; font-weight: 600; color: #333; }
+        .seo details p { margin: 10px 0 0; font-size: 0.95em; }
     </style>
 </head>
 <body>
 <div class="container">
     <h1>Разбивка типового меню на дни</h1>
+    <p class="sub">Бесплатный онлайн-сервис для школ: загрузите типовое меню (.xlsx) — получите готовое меню на каждый день с калорийностью и КБЖУ.</p>
     <div class="card">
         <label>Загрузите файл типового меню (.xlsx)</label>
         <input type="file" id="fileInput" accept=".xlsx,.xls">
@@ -91,6 +159,34 @@
             </div>
             <p class="rating-thanks" style="display:none">Спасибо за оценку! 🙏</p>
         </div>
+    </div>
+
+    <div class="seo">
+        <h2>Что умеет сервис разбивки меню</h2>
+        <p>Разбивка типового меню на дни — бесплатный онлайн-сервис для школ и работников пищеблока. Загрузите типовое меню (.xlsx), укажите диапазон дат — и сервис автоматически разделит меню на каждый рабочий день: завтрак и обед, перечень блюд, выход, цена, калорийность, белки, жиры и углеводы с итоговой строкой.</p>
+        <p>Все файлы обрабатываются локально в вашем браузере и никуда не передаются. Готовые файлы на каждый день можно скачать по отдельности или все сразу одним архивом.</p>
+
+        <h3>Частые вопросы</h3>
+        <details open>
+            <summary>Как разбить типовое меню на дни?</summary>
+            <p>Загрузите файл типового меню (.xlsx), укажите диапазон дат и нажмите «Разбить на дни». Сервис автоматически разделит меню по рабочим дням и сформирует файл на каждый день.</p>
+        </details>
+        <details>
+            <summary>Какой файл нужно загрузить?</summary>
+            <p>Файл типового меню в формате Excel (.xlsx или .xls) со столбцами блюд, выхода, цены, калорийности и пищевой ценности.</p>
+        </details>
+        <details>
+            <summary>Учитываются ли выходные и праздничные дни?</summary>
+            <p>Да, воскресенья автоматически пропускаются — даты проставляются только по рабочим дням выбранного диапазона.</p>
+        </details>
+        <details>
+            <summary>Что содержит файл на каждый день?</summary>
+            <p>Перечень блюд по приёмам пищи (завтрак, обед), а также итоговые суммы по выходу, цене, калорийности, белкам, жирам и углеводам.</p>
+        </details>
+        <details>
+            <summary>Это бесплатно? Нужна ли регистрация?</summary>
+            <p>Сервис полностью бесплатный и не требует регистрации. Данные обрабатываются локально в вашем браузере.</p>
+        </details>
     </div>
 
     <footer class="contacts">
