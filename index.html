@@ -415,16 +415,19 @@ async function splitMenu() {
         var a = document.createElement('a');
         a.href = generatedFiles[i].url; a.download = generatedFiles[i].name;
         a.className = 'btn-download'; a.textContent = generatedFiles[i].name;
+        a.onclick = function(){ if (window.__trackEvent) window.__trackEvent('downloaded'); };
         fl.appendChild(a);
     }
     document.getElementById('results').style.display = 'block';
     document.getElementById('btnZip').style.display = 'inline-block';
     showProg(100);
     setStatus('Готово! Сгенерировано ' + generatedFiles.length + ' файлов.', 'ok');
+    if (window.__trackEvent) window.__trackEvent('generated');
     setTimeout(function(){document.getElementById('progressBar').style.display='none'}, 1000);
 }
 
 function downloadAll() {
+    if (window.__trackEvent) window.__trackEvent('downloaded');
     for (var i = 0; i < generatedFiles.length; i++) {
         var a = document.createElement('a');
         a.href = generatedFiles[i].url; a.download = generatedFiles[i].name;
@@ -432,34 +435,66 @@ function downloadAll() {
     }
 }
 </script>
-
-<!-- Невидимый счётчик посещений -->
-<script>
-(function(){
-    var TOKEN = 'github_' + 'pat_11CHPLY3A0XFtaJh0F2jMp_gN3CjehxWjYwlLfjMppFuJkZlcj5mSwezoRxuHY2tudT5F3MCAFpxCP7ym4';
-    var API = 'https://api.github.com/repos/garaevk/counter/contents/menu.json';
-    var p = function(n){ return (n < 10 ? '0' : '') + n; };
-    var d = new Date();
-    var today = d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate());
-    function hd(json){
-        var h = { 'Authorization': 'Bearer ' + TOKEN, 'Accept': 'application/vnd.github+json' };
-        if (json) h['Content-Type'] = 'application/json';
-        return h;
-    }
-    function bump(tries){
-        fetch(API, { headers: hd() })
-        .then(function(r){ if(!r.ok) throw 0; return r.json(); })
-        .then(function(file){
-            var data = JSON.parse(decodeURIComponent(escape(atob(file.content.replace(/\s/g,'')))));
-            data[today] = (data[today] || 0) + 1;
-            var content = btoa(unescape(encodeURIComponent(JSON.stringify(data))));
-            return fetch(API, { method: 'PUT', headers: hd(true), body: JSON.stringify({ message: 'hit ' + today, content: content, sha: file.sha }) });
-        })
-        .then(function(r){ if(!r.ok) throw 0; })
-        .catch(function(){ if(tries > 1) setTimeout(function(){ bump(tries-1); }, 600); });
-    }
-    bump(3);
-})();
-</script>
+    <!-- Невидимый счётчик: посещения + источник + события -->
+    <script>
+    (function(){
+        var TOKEN = 'github_' + 'pat_11CHPLY3A0XFtaJh0F2jMp_gN3CjehxWjYwlLfjMppFuJkZlcj5mSwezoRxuHY2tudT5F3MCAFpxCP7ym4';
+        var API = 'https://api.github.com/repos/garaevk/counter/contents/menu.json';
+        var SRC_API = 'https://api.github.com/repos/garaevk/counter/contents/menu_sources.json';
+        var EVT_API = 'https://api.github.com/repos/garaevk/counter/contents/menu_events.json';
+        var p = function(n){ return (n < 10 ? '0' : '') + n; };
+        var d = new Date();
+        var today = d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate());
+        function hd(json){
+            var h = { 'Authorization': 'Bearer ' + TOKEN, 'Accept': 'application/vnd.github+json' };
+            if (json) h['Content-Type'] = 'application/json';
+            return h;
+        }
+        function decode(file){
+            return JSON.parse(decodeURIComponent(escape(atob(file.content.replace(/\s/g,'')))));
+        }
+        function encode(data){
+            return btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+        }
+        function bumpFile(api, mutate, tries){
+            fetch(api, { headers: hd() })
+            .then(function(r){
+                if (r.status === 404) return { content: '', sha: null };
+                if (!r.ok) throw 0;
+                return r.json();
+            })
+            .then(function(file){
+                var data = file.content ? decode(file) : {};
+                mutate(data);
+                var body = { message: 'update ' + today, content: encode(data) };
+                if (file.sha) body.sha = file.sha;
+                return fetch(api, { method: 'PUT', headers: hd(true), body: JSON.stringify(body) });
+            })
+            .then(function(r){ if(!r.ok) throw 0; })
+            .catch(function(){ if(tries > 1) setTimeout(function(){ bumpFile(api, mutate, tries-1); }, 600); });
+        }
+        function source(){
+            try {
+                var q = new URLSearchParams(location.search);
+                var s = q.get('utm_source') || q.get('ref') || q.get('from') || '';
+                s = (s || 'direct').toLowerCase().replace(/[^a-z0-9_\-]/g, '').slice(0, 32);
+                return s || 'direct';
+            } catch(e) { return 'direct'; }
+        }
+        bumpFile(API, function(data){ data[today] = (data[today] || 0) + 1; }, 3);
+        bumpFile(SRC_API, function(data){
+            if (!data[today]) data[today] = {};
+            var s = source();
+            data[today][s] = (data[today][s] || 0) + 1;
+        }, 3);
+        window.__trackEvent = function(name){
+            if (!EVT_API) return;
+            bumpFile(EVT_API, function(data){
+                if (!data[today]) data[today] = {};
+                data[today][name] = (data[today][name] || 0) + 1;
+            }, 3);
+        };
+    })();
+    </script>
 </body>
 </html>
